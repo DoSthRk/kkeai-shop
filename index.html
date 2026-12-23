@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kkeai — 数字效率工具与出海账号商店</title>
+  <meta name="description" content="kkeai 精选 AI 效率工具、Microsoft 365 与教育版软件权益、美/日/港区 Apple ID 与常用海外通信账号。标准件自动发货，定制与代充服务快速人工响应。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="kkeai — 数字效率工具与出海账号商店" />
+  <meta property="og:description" content="精选 AI 订阅、Office 办公权益、外区 Apple ID 与开发者工具，标准件付款即发，支持游客直购与订单找回。" />
+  <meta name="theme-color" content="#101828" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand" id="brand-link" aria-label="kkeai 首页">
+          <span class="brand-mark" aria-hidden="true">k</span>
+          <span class="brand-text">
+            <strong>kkeai</strong>
+            <span class="brand-sub">数字效率商店</span>
+          </span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+          <a class="nav-tab is-active" href="#catalog">全部商品</a>
+          <a class="nav-tab" href="#faq">购买须知</a>
+          <a class="nav-tab" href="https://shop.dosthrk.com/guest/orders" target="_blank" rel="noopener">订单查询</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm hide-sm" id="open-support-btn">联系客服</button>
+        <button type="button" class="btn btn-primary btn-sm cart-trigger" id="open-cart-btn" aria-label="打开选购清单">
+          <span>选购清单</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="hero-band" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>精选数字工具与出海账号，下单即发</h1>
+          <p class="hero-lead">覆盖 AI 订阅与效率软件、Microsoft 365 与教育权益、外区 Apple ID 及海外沟通工具。每件商品均标注交付方式与适用场景，避开繁琐试错。</p>
+          <div class="hero-search-row">
+            <div class="search-field">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="store-search" placeholder="搜索商品，例如 Claude、Apple ID、JetBrains、Google Voice..." autocomplete="off" />
+              <button type="button" class="search-clear" id="store-search-clear" hidden aria-label="清空搜索">清空</button>
+            </div>
+            <a class="btn btn-primary" href="#catalog">浏览商品</a>
+          </div>
+          <div class="scenario-row" id="scenario-pills" aria-label="按场景筛选"></div>
+        </div>
+
+        <aside class="hero-assurance" aria-label="服务与交付说明">
+          <div class="assurance-item">
+            <span class="assurance-dot is-green" aria-hidden="true"></span>
+            <div>
+              <strong>标准件自动发货</strong>
+              <p>付款后系统即时交付账号与使用指引，24 小时自助下单。</p>
+            </div>
+          </div>
+          <div class="assurance-item">
+            <span class="assurance-dot is-blue" aria-hidden="true"></span>
+            <div>
+              <strong>定制与代充快速响应</strong>
+              <p>客服在线期间通常 3 分钟内处理，支持售前环境与规格确认。</p>
+            </div>
+          </div>
+          <div class="assurance-item">
+            <span class="assurance-dot is-slate" aria-hidden="true"></span>
+            <div>
+              <strong>游客直购与订单找回</strong>
+              <p>点击结算直达 <code>shop.dosthrk.com</code>，随时凭下单邮箱找回订单。</p>
+            </div>
+          </div>
+          <div class="hero-notice">
+            <span>无需注册即可下单购买</span>
+            <a class="inline-action" href="https://shop.dosthrk.com/guest/orders" target="_blank" rel="noopener">查询历史订单</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="catalog-shell" id="catalog">
+      <div class="container">
+        <div class="category-bar" id="category-tabs" role="tablist" aria-label="商品分类"></div>
+
+        <div class="catalog-toolbar">
+          <div class="result-summary">
+            <span id="catalog-count">加载中...</span>
+            <span class="muted-sep" aria-hidden="true">/</span>
+            <span class="muted-text">均标示参考起始价，具体规格以结算页为准</span>
+          </div>
+          <div class="toolbar-controls">
+            <label class="select-wrap">
+              <span class="sr-only">排序方式</span>
+              <select id="store-sort">
+                <option value="featured">推荐排序</option>
+                <option value="price-asc">价格从低到高</option>
+                <option value="price-desc">价格从高到低</option>
+                <option value="skus-desc">规格最全</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">交付方式筛选</span>
+              <select id="store-delivery">
+                <option value="all">全部交付方式</option>
+                <option value="auto">自动发货</option>
+                <option value="manual">人工处理</option>
+                <option value="hybrid">自动/人工</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-state" id="store-empty" hidden>
+          <h3>没有找到匹配的商品</h3>
+          <p>试试更换关键词，或恢复默认筛选查看全部精选商品。</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="reset-store-filters">恢复默认筛选</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="faq-band" id="faq" aria-label="购买与售后说明">
+      <div class="container faq-grid">
+        <div>
+          <h2>购买前需要了解的 3 件事</h2>
+          <p class="section-sub">清晰的交付流程与使用提示，让你一次买对、省心使用。</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>下单后如何收货与查询订单？</summary>
+            <p>点击“前往结算”会进入 <code>shop.dosthrk.com</code> 对应商品页完成付款。自动发货类商品付款后立即显示卡密与教程；若关闭了页面，可在顶部“订单查询”输入下单邮箱和查询密码找回。</p>
+          </details>
+          <details>
+            <summary>首次使用海外账号或 AI 服务要注意什么？</summary>
+            <p>请在稳定、干净的网络环境下登录，并在首次登录后及时核对账号状态与安全绑定信息。成品号与正价代充的适用规则不同，建议下单前先点开商品详情确认。</p>
+          </details>
+          <details>
+            <summary>批量采购、定制需求或遇到问题怎么联系？</summary>
+            <p>可将所需商品加入“选购清单”并一键复制清单，点击页面右上角或页脚的“联系客服”发送邮件或进入商城售后渠道处理。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">k</span>
+        <div>
+          <strong>kkeai</strong>
+          <p>© 2026 kkeai · 数字效率与出海工具商店</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="#catalog">全部商品</a>
+        <a class="footer-link" href="#faq">购买须知</a>
+        <a class="footer-link" href="https://shop.dosthrk.com" target="_blank" rel="noopener">结算商城</a>
+        <a class="footer-link" href="https://shop.dosthrk.com/guest/orders" target="_blank" rel="noopener">订单查询</a>
+        <button type="button" class="footer-link" id="footer-support-btn">联系客服</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="drawer-overlay" hidden></div>
+
+  <aside class="drawer" id="product-drawer" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-cat" id="pd-category">分类</span>
+        <h2 id="pd-title">商品名称</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-drawer aria-label="关闭详情">✕</button>
+    </div>
+    <div class="drawer-body" id="pd-body"></div>
+    <div class="drawer-foot">
+      <div class="pd-price-box">
+        <span class="pd-price-label">参考售价</span>
+        <strong class="pd-price" id="pd-price">¥0.00</strong>
+      </div>
+      <div class="pd-actions">
+        <button type="button" class="btn btn-secondary" id="pd-add-cart">加入清单</button>
+        <a class="btn btn-primary" id="pd-buy-now" href="#" target="_blank" rel="noopener">前往结算</a>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-cat">选购清单</span>
+        <h2 id="cart-title">待结算商品</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-drawer aria-label="关闭清单">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-foot cart-foot">
+      <div class="cart-total-row">
+        <span>预估合计</span>
+        <strong id="cart-total">¥0.00</strong>
+      </div>
+      <p class="cart-hint">多件商品可复制清单联系客服确认，或点击单项直达 <code>shop.dosthrk.com</code> 结算。</p>
+      <div class="pd-actions">
+        <button type="button" class="btn btn-secondary" id="copy-cart-btn">复制清单</button>
+        <button type="button" class="btn btn-secondary" id="clear-cart-btn">清空</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="modal" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-cat">售前与售后</span>
+        <h2 id="support-title">联系 kkeai 客服</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-drawer aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="drawer-body" id="support-body">
+      <p class="support-intro">遇到选型疑问、批量采购、代充预约或售后问题，可通过以下渠道联系我们。</p>
+      <div class="support-grid" id="support-channels"></div>
+      <div class="support-note">
+        <strong>服务提示：</strong> 自动发货商品 24 小时付款即发；人工与代充订单在线期间通常 3 分钟内处理。
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
